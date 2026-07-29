@@ -3,12 +3,12 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/banner.svg?v=1">
   <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg?v=1">
-  <img width="100%" src="./assets/banner.svg?v=1" alt="Semiconductor Banner">
+  <img width="100%" src="/banner.svg?v=1" alt="Semiconductor Banner">
 </picture>
 
 <br>
 
-<img src="./assets/lanyard.svg?v=1" width="180"/>
+<img src="/lanyard.svg?v=1" width="180"/>
 
 # Saurabh
 
@@ -203,13 +203,13 @@ COEP
 
 <div align="center">
 
-<img src="./assets/stats.svg?v=1" width="49%"/>
+<img src="./stats.svg?v=1" width="49%"/>
 
-<img src="./assets/langs.svg?v=1" width="49%"/>
+<img src="./langs.svg?v=1" width="49%"/>
 
 <br>
 
-<img src="./assets/trophies.svg?v=1" width="100%"/>
+<img src="./trophies.svg?v=1" width="100%"/>
 
 </div>
 
