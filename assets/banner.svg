@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="740" viewBox="0 0 1280 740">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#061326"/>
+      <stop offset="55%" stop-color="#0B2746"/>
+      <stop offset="100%" stop-color="#09111D"/>
+    </linearGradient>
+    <linearGradient id="cyanGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1E88FF"/>
+      <stop offset="100%" stop-color="#00E5FF"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#1b4d73" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="740" fill="url(#bg)"/>
+  <rect width="1280" height="740" fill="url(#grid)" opacity="0.35"/>
+
+  <g opacity="0.22">
+    <path d="M0 120 H1280" stroke="#3ddcff" stroke-width="2">
+      <animate attributeName="stroke-dashoffset" from="0" to="-120" dur="4s" repeatCount="indefinite"/>
+    </path>
+    <path d="M0 520 H1280" stroke="#3ddcff" stroke-width="2">
+      <animate attributeName="stroke-dashoffset" from="0" to="-120" dur="5s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <g>
+    <circle cx="1040" cy="170" r="95" fill="none" stroke="#00E5FF" stroke-width="2" opacity="0.45">
+      <animateTransform attributeName="transform" attributeType="XML"
+        type="rotate" from="0 1040 170" to="360 1040 170"
+        dur="18s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1040" cy="170" r="55" fill="none" stroke="#73F7FF" stroke-width="1.5" opacity="0.4"/>
+  </g>
+
+  <g filter="url(#glow)">
+    <text x="70" y="120" fill="url(#cyanGlow)"
+      font-size="54" font-family="Segoe UI, Arial" font-weight="700">
+      SAURABH
+    </text>
+
+    <text x="72" y="165" fill="#C8F5FF"
+      font-size="24" font-family="Consolas, monospace">
+      Semiconductor Engineer • RTL • ASIC • FPGA
+    </text>
+  </g>
+
+  <rect x="70" y="215" width="660" height="280" rx="14"
+        fill="#071826" stroke="#2DAEFF" stroke-width="1.5"/>
+
+  <text x="92" y="248" fill="#9ADFFF"
+        font-size="20" font-family="Consolas, monospace">
+    saurabh@silicon:~$
+  </text>
+
+  <text x="300" y="248" fill="#FFFFFF"
+        font-size="20" font-family="Consolas, monospace">
+    make chip
+  </text>
+
+  <rect x="70" y="540" width="560" height="95" rx="10"
+        fill="#081E33" stroke="#2DAEFF"/>
+
+  <text x="95" y="580"
+        fill="#E8FCFF"
+        font-size="24"
+        font-family="Segoe UI">
+    "Designing Silicon. One Clock Cycle at a Time."
+  </text>
+
+  <text x="95" y="615"
+        fill="#7FCBFF"
+        font-size="16"
+        font-family="Segoe UI">
+    Stage 2A Framework • Background • Layout • Animation Definitions
+  </text>
+
+  <g opacity="0.35">
+    <circle cx="150" cy="90" r="2" fill="#00E5FF">
+      <animate attributeName="cy" values="90;80;90" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1180" cy="650" r="2" fill="#00E5FF">
+      <animate attributeName="cy" values="650;635;650" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="930" cy="520" r="2" fill="#00E5FF">
+      <animate attributeName="cy" values="520;500;520" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+</svg>
