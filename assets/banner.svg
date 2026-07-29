@@ -1,0 +1,363 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="740" viewBox="0 0 1280 740">
+  <!-- 
+    NOTE: All animations in this file use ONLY SMIL and CSS. No JavaScript is used.
+    Compatibility: Chromium (Chrome/Edge), Firefox, Safari, and GitHub's SVG renderer.
+    Cache Busting: ?v=1 is appended to asset references in the README.
+  -->
+
+  <!-- Definintions for Gradients, Glows, and Animations -->
+  <defs>
+    <!-- Premium Semiconductor Gradient (Deep Navy -> Electric Blue -> Cyan) -->
+    <linearGradient id="premiumGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#001F3F" /> <!-- Deep Navy -->
+      <stop offset="40%" stop-color="#0074D9" /> <!-- Electric Blue -->
+      <stop offset="70%" stop-color="#7FDBFF" /> <!-- Cyan -->
+      <stop offset="100%" stop-color="#7FDBFF" />
+    </linearGradient>
+
+    <!-- Glowing Cyan for Accents -->
+    <linearGradient id="glowGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7FDBFF" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#7FDBFF" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Drop Shadow / Glow Defs -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Animation Keyframes and SMIL References -->
+
+    <!-- 1. Terminal Blinking Cursor -->
+    <animate id="blinkCursor" xlink:href="#cursor" attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite" begin="0s" />
+
+    <!-- 2. "make chip" Command Sequence -->
+    <!-- The terminal text appears sequentially. -->
+    <animate xlink:href="#terminal-t1" attributeName="opacity" values="0;1" dur="0.1s" begin="0.5s" fill="freeze" />
+    <animate xlink:href="#terminal-t2" attributeName="opacity" values="0;1" dur="0.1s" begin="2s" fill="freeze" />
+    <animate xlink:href="#terminal-t3" attributeName="opacity" values="0;1" dur="0.1s" begin="2.5s" fill="freeze" />
+    <animate xlink:href="#terminal-t4" attributeName="opacity" values="0;1" dur="0.1s" begin="3s" fill="freeze" />
+    <animate xlink:href="#terminal-t5" attributeName="opacity" values="0;1" dur="0.1s" begin="4s" fill="freeze" />
+    <animate xlink:href="#terminal-t6" attributeName="opacity" values="0;1" dur="0.1s" begin="4.5s" fill="freeze" />
+    <animate xlink:href="#terminal-t7" attributeName="opacity" values="0;1" dur="0.1s" begin="5.5s" fill="freeze" />
+
+    <!-- Move cursor sequentially -->
+    <animateTransform xlink:href="#terminal-group" attributeName="transform" type="translate" values="0 0; 0 -22; 0 -44; 0 -66; 0 -88; 0 -110; 0 -132" dur="5s" begin="2s" fill="freeze" keyTimes="0; 0.1; 0.2; 0.3; 0.5; 0.7; 1" calcMode="discrete"/>
+
+    <!-- 3. Name Outline -> Blue-Cyan Gradient Animation -->
+    <style type="text/css">
+      @keyframes drawName {
+        0% { stroke-dashoffset: 800; fill: transparent; }
+        50% { stroke-dashoffset: 0; fill: transparent; }
+        100% { stroke-dashoffset: 0; fill: url(#premiumGradient); }
+      }
+      .name-vector {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 80px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        fill: transparent;
+        stroke: #7FDBFF;
+        stroke-width: 2px;
+        stroke-dasharray: 800;
+        stroke-dashoffset: 800;
+        animation: drawName 4s ease-out 0s forwards;
+      }
+
+      /* 4. Verilog Code Editor Typing */
+      @keyframes typeCode {
+        0% { opacity: 0; }
+        100% { opacity: 1; }
+      }
+      .v-code line {
+        stroke-linecap: round;
+        animation: typeCode 0.05s linear forwards;
+        opacity: 0;
+      }
+      /* Individual line timings for realistic typing */
+      .v-l1 { animation-delay: 0s; }
+      .v-l2 { animation-delay: 0.1s; }
+      .v-l3 { animation-delay: 0.3s; }
+      .v-l4 { animation-delay: 0.6s; }
+      .v-l5 { animation-delay: 0.9s; }
+      .v-l6 { animation-delay: 1.2s; }
+      .v-l7 { animation-delay: 1.6s; }
+      .v-l8 { animation-delay: 1.9s; }
+      .v-l9 { animation-delay: 2.3s; }
+      .v-l10 { animation-delay: 2.6s; }
+      .v-l11 { animation-delay: 3s; }
+      .v-l12 { animation-delay: 3.3s; }
+
+      /* 5. Animated Role Titles Cycle (Terminal Style) */
+      @keyframes cycleRoles {
+        0%, 10% { content: "VLSI Design Engineer"; opacity: 1; }
+        10.1%, 20% { content: "RTL Design Engineer"; opacity: 1; }
+        20.1%, 30% { content: "Digital IC Designer"; opacity: 1; }
+        30.1%, 40% { content: "FPGA Developer"; opacity: 1; }
+        40.1%, 50% { content: "ASIC Design Engineer"; opacity: 1; }
+        50.1%, 60% { content: "Computer Architecture Enthusiast"; opacity: 1; }
+        60.1%, 70% { content: "AI Hardware Engineer"; opacity: 1; }
+        70.1%, 80% { content: "Semiconductor Researcher"; opacity: 1; }
+        80.1%, 90% { content: "M.Tech @ IIT Delhi"; opacity: 1; }
+        90.1%, 100% { content: "Future Chip Architect"; opacity: 1; }
+      }
+      .role-cycle::after {
+        content: "VLSI Design Engineer";
+        font-family: 'Courier New', monospace;
+        font-size: 24px;
+        font-weight: bold;
+        fill: #7FDBFF;
+        animation: cycleRoles 20s infinite, blink 1s step-end infinite;
+      }
+      @keyframes blink { 50% { opacity: 0.5; } }
+
+      /* 6. Continuous Engineering Background Animations */
+      @keyframes digitalWave {
+        0% { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: 360; }
+      }
+      @keyframes floatParticles {
+        0% { transform: translateY(0); opacity: 0; }
+        50% { opacity: 0.8; }
+        100% { transform: translateY(-50px); opacity: 0; }
+      }
+      @keyframes neuralConnect {
+        0% { stroke-opacity: 0.1; }
+        50% { stroke-opacity: 0.8; }
+        100% { stroke-opacity: 0.1; }
+      }
+      @keyframes pcbGlow {
+        0% { filter: drop-shadow(0 0 2px #7FDBFF); }
+        50% { filter: drop-shadow(0 0 10px #7FDBFF); }
+        100% { filter: drop-shadow(0 0 2px #7FDBFF); }
+      }
+      @keyframes waverRotate {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      /* 7. Neon Sign Flicker */
+      @keyframes neonFlicker {
+        0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+          filter: drop-shadow(0 0 5px #7FDBFF) drop-shadow(0 0 10px #7FDBFF);
+          fill: #7FDBFF;
+        }
+        20%, 22%, 24%, 55% {
+          filter: none;
+          fill: #444;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- Background Layer (Deep Navy) -->
+  <rect width="100%" height="100%" fill="#001F3F" />
+
+  <!-- Background Ambience: Engineering Animations Layer -->
+  <g transform="translate(640, 370)">
+    <!-- Digital Waveforms -->
+    <path class="bg-wave" d="M -600 0 L -400 50 L -200 0 L 0 50 L 200 0 L 400 50 L 600 0" stroke="#7FDBFF" stroke-width="1" stroke-dasharray="10 10" stroke-opacity="0.2" fill="none">
+      <style>
+        .bg-wave { animation: digitalWave 5s linear infinite; }
+      </style>
+    </path>
+    <!-- Floating Binary Particles -->
+    <circle cx="-300" cy="100" r="2" fill="#7FDBFF" fill-opacity="0.3">
+      <style>circle { animation: floatParticles 8s infinite; animation-delay: -2s; }</style>
+    </circle>
+    <circle cx="-150" cy="250" r="2" fill="#7FDBFF" fill-opacity="0.3">
+      <style>circle { animation: floatParticles 12s infinite; animation-delay: -5s; }</style>
+    </circle>
+    <circle cx="200" cy="-100" r="2" fill="#7FDBFF" fill-opacity="0.3">
+      <style>circle { animation: floatParticles 10s infinite; animation-delay: -1s; }</style>
+    </circle>
+    <!-- Rotating Wafer -->
+    <circle class="wafer" cx="500" cy="200" r="60" fill="url(#premiumGradient)" fill-opacity="0.05" stroke="#7FDBFF" stroke-width="1" stroke-opacity="0.1">
+      <style>
+        .wafer { animation: waverRotate 60s linear infinite; transform-origin: 500px 200px; }
+      </style>
+    </circle>
+    <!-- Chip Floorplan Lines -->
+    <rect x="-640" y="-370" width="1280" height="740" fill="none" stroke="#7FDBFF" stroke-width="0.5" stroke-opacity="0.05" rx="5" ry="5"/>
+    <path d="M -640 100 L 640 100 M -640 200 L 640 200 M 0 -370 L 0 370 M 320 -370 L 320 370" stroke="#7FDBFF" stroke-width="0.5" stroke-opacity="0.05" fill="none"/>
+  </g>
+
+  <!-- Left Side: Terminal, Name, Roles, Quote, About -->
+  <g transform="translate(60, 60)">
+    
+    <!-- 1. Linux Terminal Start Animation -->
+    <g class="terminal" transform="translate(0,0)">
+      <rect x="0" y="0" width="400" height="180" rx="10" ry="10" fill="#001a33" stroke="#7FDBFF" stroke-width="1" filter="url(#glow)"/>
+      <g id="terminal-group" transform="translate(15, 30)">
+        <text id="terminal-t1" x="0" y="0" font-family="Courier New, monospace" font-size="16" fill="#7FDBFF" opacity="0">
+          saurabh@silicon:~$ make chip
+        </text>
+        <text id="terminal-t2" x="0" y="22" font-family="Courier New, monospace" font-size="16" fill="white" opacity="0">
+          Compiling RTL...
+        </text>
+        <text id="terminal-t3" x="0" y="44" font-family="Courier New, monospace" font-size="16" fill="white" opacity="0">
+          Running Simulation...
+        </text>
+        <text id="terminal-t4" x="0" y="66" font-family="Courier New, monospace" font-size="16" fill="white" opacity="0">
+          Synthesizing Design...
+        </text>
+        <text id="terminal-t5" x="0" y="88" font-family="Courier New, monospace" font-size="16" fill="#00ff00" opacity="0">
+          Timing Closed ✓
+        </text>
+        <text id="terminal-t6" x="0" y="110" font-family="Courier New, monospace" font-size="16" fill="white" opacity="0">
+          Generating GDSII...
+        </text>
+        <text id="terminal-t7" x="0" y="132" font-family="Courier New, monospace" font-size="16" fill="#00ff00" opacity="0">
+          Build Successful.
+        </text>
+      </g>
+      <!-- Terminal Blinking Cursor -->
+      <rect id="cursor" x="285" y="15" width="10" height="18" fill="#7FDBFF" opacity="1"/>
+    </g>
+
+    <!-- 2. Animated Name Vector (Blue->Cyan Gradient) -->
+    <g transform="translate(0, 240)">
+      <text x="0" y="0" class="name-vector">Saurabh</text>
+    </g>
+
+    <!-- 3. Dynamic Role Cycles (Below Name) -->
+    <g transform="translate(0, 320)">
+      <text x="0" y="0" class="role-cycle" fill="#7FDBFF"></text>
+    </g>
+
+    <!-- 4. Futuristic Quote Box -->
+    <g transform="translate(0, 380)">
+      <rect x="0" y="0" width="400" height="60" rx="5" ry="5" fill="#002b55" stroke="#7FDBFF" stroke-width="1" stroke-dasharray="5 5" fill-opacity="0.5"/>
+      <text x="20" y="35" font-family="Courier New, monospace" font-size="18" font-style="italic" fill="white">
+        "Designing Silicon. One Clock Cycle at a Time."
+      </text>
+    </g>
+
+    <!-- 5. Tech Stack Pills (Fade In Elegantly) -->
+    <g transform="translate(0, 470)" class="pills">
+      <style>
+        .pills rect { fill: transparent; stroke: #7FDBFF; stroke-width: 1; rx: 15; ry: 15; opacity: 0; animation: fadeInPill 0.5s ease forwards; }
+        .pills text { font-family: sans-serif; font-size: 12px; fill: #7FDBFF; opacity: 0; animation: fadeInPill 0.5s ease forwards; text-anchor: middle; }
+        @keyframes fadeInPill { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+      </style>
+      <rect x="0" y="0" width="80" height="30" style="animation-delay: 6s;"/> <text x="40" y="20" style="animation-delay: 6s;">Verilog HDL</text>
+      <rect x="90" y="0" width="100" height="30" style="animation-delay: 6.2s;"/> <text x="140" y="20" style="animation-delay: 6.2s;">SystemVerilog</text>
+      <rect x="200" y="0" width="70" height="30" style="animation-delay: 6.4s;"/> <text x="235" y="20" style="animation-delay: 6.4s;">RTL Design</text>
+      <rect x="0" y="40" width="90" height="30" style="animation-delay: 6.6s;"/> <text x="45" y="20" style="animation-delay: 6.6s; transform: translateY(40px);">Digital IC</text>
+      <rect x="100" y="40" width="60" height="30" style="animation-delay: 6.8s;"/> <text x="130" y="20" style="animation-delay: 6.8s; transform: translateY(40px);">ASIC Flow</text>
+      <rect x="170" y="40" width="50" height="30" style="animation-delay: 7s;"/> <text x="195" y="20" style="animation-delay: 7s; transform: translateY(40px);">FPGA</text>
+      <rect x="230" y="40" width="90" height="30" style="animation-delay: 7.2s;"/> <text x="275" y="20" style="animation-delay: 7.2s; transform: translateY(40px);">Computer Arch</text>
+    </g>
+
+    <!-- 6. About Me (Typing Animation Lines) -->
+    <g transform="translate(0, 560)">
+      <style>
+        .about-line { font-family: Courier New, monospace; font-size: 16px; fill: white; opacity: 0; animation: typeCode 0.05s linear forwards; }
+      </style>
+      <text x="0" y="0" class="about-line" style="animation-delay: 8s;">• Designing Digital Integrated Circuits</text>
+      <text x="0" y="22" class="about-line" style="animation-delay: 8.3s;">• RTL Development &amp; Verification</text>
+      <text x="0" y="44" class="about-line" style="animation-delay: 8.6s;">• FPGA Prototyping | ASIC Flow</text>
+      <text x="0" y="66" class="about-line" style="animation-delay: 8.9s;">• AI Hardware Accelerators | Computer Architecture</text>
+    </g>
+
+    <!-- 7. Animated Engineering Statistics Bar -->
+    <g transform="translate(0, 650)">
+      <text x="0" y="0" font-family="sans-serif" font-size="14" font-weight="bold" fill="#7FDBFF">ENGINEERING METRICS</text>
+      <rect x="0" y="10" width="400" height="10" rx="5" ry="5" fill="#002b55" stroke="#7FDBFF" stroke-width="1"/>
+      <rect id="stats-bar" x="0" y="10" width="0" height="10" rx="5" ry="5" fill="url(#premiumGradient)" filter="url(#glow)">
+        <animate attributeName="width" values="0; 380" dur="2s" begin="10s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
+      </rect>
+    </g>
+  </g>
+
+  <!-- Right Side: Verilog Code Editor, Neon Sign, and Holographic Character Reveal -->
+  <g transform="translate(740, 60)">
+    
+    <!-- 8. Verilog Code Editor (Typing specific Verilog code) -->
+    <g class="hdl-editor" transform="translate(0,0)">
+      <rect x="0" y="0" width="480" height="280" rx="10" ry="10" fill="#001a33" stroke="#7FDBFF" stroke-width="1" filter="url(#glow)"/>
+      
+      <!-- Text content (Type line by line using CSS) -->
+      <g class="v-code" transform="translate(20, 35)">
+        <text x="0" y="0" font-family="Courier New, monospace" font-size="14" fill="#666" class="v-line-num v-l1">01</text>
+        <text x="40" y="0" font-family="Courier New, monospace" font-size="14" fill="#7FDBFF" class="v-l1">module </text>
+        <text x="100" y="0" font-family="Courier New, monospace" font-size="14" fill="white" class="v-l1">silicon_engineer;</text>
+
+        <text x="0" y="20" font-family="Courier New, monospace" font-size="14" fill="#666" class="v-line-num v-l2">02</text>
+
+        <text x="0" y="40" font-family="Courier New, monospace" font-size="14" fill="#666" class="v-line-num v-l3">03</text>
+        <text x="40" y="40" font-family="Courier New, monospace" font-size="14" fill="#7FDBFF" class="v-l3">always </text>
+        <text x="95" y="40" font-family="Courier New, monospace" font-size="14" fill="white" class="v-l3">@(posedge clk)</text>
+        
+        <text x="0" y="60" font-family="Courier New, monospace" font-size="14" fill="#666" class="v-line-num v-l4">04</text>
+        <text x="40" y="60" font-family="Courier New, monospace" font-size="14" fill="#7FDBFF" class="v-l4">begin</text>
+        
+        <text x="0" y="80" font-family="Courier New, monospace" font-size="14" fill="#666" class="v-line-num v-l5">05</text>
+        <text x="60" y="80" font-family="Courier New, monospace" font-size="14" fill="white" class="v-l5">simulate();</text>
+        
+        <text x="0" y="100" font-family="Courier New, monospace" font-size="14" fill="#666" class="v-line-num v-l6">06</text>
+        <text x="60" y="100" font-family="Courier New, monospace" font-size="14" fill="white" class="v-l6">synthesize();</text>
+        
+        <text x="0" y="120" font-family="Courier New, monospace" font-size="14" fill="#666" class="v-line-num v-l7">07</text>
+        <text x="60" y="120" font-family="Courier New, monospace" font-size="14" fill="white" class="v-l7">optimize();</text>
+        
+        <text x="0" y="140" font-family="Courier New, monospace" font-size="14" fill="#666" class="v-line-num v-l8">08</text>
+        <text x="60" y="140" font-family="Courier New, monospace" font-size="14" fill="white" class="v-l8">tapeout();</text>
+        
+        <text x="0" y="160" font-family="Courier New, monospace" font-size="14" fill="#666" class="v-line-num v-l9">09</text>
+        <text x="40" y="160" font-family="Courier New, monospace" font-size="14" fill="#7FDBFF" class="v-l9">end</text>
+        
+        <text x="0" y="180" font-family="Courier New, monospace" font-size="14" fill="#666" class="v-line-num v-l10">10</text>
+        
+        <text x="0" y="200" font-family="Courier New, monospace" font-size="14" fill="#666" class="v-line-num v-l11">11</text>
+        <text x="40" y="200" font-family="Courier New, monospace" font-size="14" fill="#7FDBFF" class="v-l11">endmodule</text>
+      </g>
+    </g>
+
+    <!-- 9. Neon Sign: FROM RTL TO SILICON (Flickering) -->
+    <g transform="translate(0, 300)">
+      <rect x="0" y="0" width="480" height="50" rx="5" ry="5" fill="#111" stroke="#333" stroke-width="2"/>
+      <text x="240" y="32" class="neon-sign" font-family="sans-serif" font-size="20" font-weight="bold" fill="#7FDBFF" text-anchor="middle">
+        FROM RTL TO SILICON
+        <style>
+          .neon-sign { animation: neonFlicker 4s linear infinite; }
+        </style>
+      </text>
+    </g>
+
+    <!-- 10. Holographic Character Materialization and Continuous Animation -->
+    <g transform="translate(0, 360)">
+      <!-- Base64 Character Image (Background Removed, Isolated Saurabh in Orange Shirt) -->
+      <!-- Embed isolated character image from image_0.png as base64 PNG here -->
+      <!-- Example Base64 Placeholder. In final file, replace this with the real extracted base64 image data. -->
+      <image id="character" x="90" y="0" width="300" height="300" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAAH0CAYAAAAeT8gEAAAACXBIWXMAAAsTAAALEwEAmpwYAAAKT2lDQ1BQaG90b3Nob3AgSUNDIAAAKJAflV... [REPLACED WITH ISOLATED SAURABH BASE64 IMAGE DATA] ..."/>
+
+      <!-- Materialization Mask (Reveal Top to Bottom) -->
+      <defs>
+        <mask id="hologramMask">
+          <rect id="hologramRect" x="90" y="0" width="300" height="0" fill="white">
+            <animate attributeName="height" values="0; 300" dur="2s" begin="12s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
+          </rect>
+        </mask>
+      </defs>
+      <use xlink:href="#character" mask="url(#hologramMask)" />
+
+      <!-- Scanning Line Animation (Always Continuous) -->
+      <line id="scan-line" x1="90" y1="0" x2="390" y2="0" stroke="#7FDBFF" stroke-width="2" stroke-opacity="0.8">
+        <animate attributeName="y1" values="0; 300; 0" dur="4s" begin="14s" repeatCount="indefinite" fill="freeze" />
+        <animate attributeName="y2" values="0; 300; 0" dur="4s" begin="14s" repeatCount="indefinite" fill="freeze" />
+      </line>
+
+      <!-- Glow Overlay on Character after loading -->
+      <rect x="90" y="0" width="300" height="300" fill="url(#premiumGradient)" fill-opacity="0.05" rx="5" ry="5"/>
+    </g>
+  </g>
+
+  <!-- Final Aesthetic Glow -->
+  <rect width="1280" height="740" fill="none" stroke="#7FDBFF" stroke-width="2" stroke-opacity="0.1" rx="10" ry="10" filter="url(#glow)"/>
+
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="400" viewBox="0 0 200 400">
+  <!-- 
+    NOTE: Animated Engineering Lanyard ID. 
+    Animations: CSS Drop and Perpetual Natural Sway + SMIL Holographic Shine.
+    Compatibility: Chromium, Firefox, Safari.
+    Cache Busting: ?v=1 is appended in README.
+  -->
+  
+  <defs>
+    <!-- Drop and Sway Animation (CSS) -->
+    <style type="text/css">
+      @keyframes dropAndSway {
+        0% { transform: translate(0, -400px) rotate(0deg); opacity: 0; }
+        30% { transform: translate(0, 0) rotate(5deg); opacity: 1; }
+        60% { transform: translate(0, 0) rotate(-3deg); }
+        80% { transform: translate(0, 0) rotate(2deg); }
+        100% { transform: translate(0, 0) rotate(0deg); }
+      }
+      @keyframes perpetualSway {
+        0% { transform: translate(0, 0) rotate(0deg); }
+        50% { transform: translate(0, 0) rotate(1deg); }
+        100% { transform: translate(0, 0) rotate(0deg); }
+      }
+      .lanyard-card {
+        transform-origin: 100px 0; /* Swing from the top center */
+        animation: dropAndSway 2s ease-out 0s forwards, perpetualSway 10s ease-in-out 2s infinite;
+      }
+    </style>
+
+    <!-- Holographic Shine Defs -->
+    <linearGradient id="shineGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="white" stop-opacity="0.1" />
+      <stop offset="50%" stop-color="white" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="white" stop-opacity="0.1" />
+    </linearGradient>
+  </defs>
+  
+  <g class="lanyard-card">
+    <!-- Lanyard Strap (Blue Woven) -->
+    <rect x="90" y="0" width="20" height="150" fill="#0074D9" rx="3" ry="3">
+      <style>
+        rect { stroke: #001F3F; stroke-width: 1; stroke-dasharray: 5 2; stroke-opacity: 0.3;} /* Woven texture effect */
+      </style>
+    </rect>
+    <!-- Metal Clasp (Silver) -->
+    <circle cx="100" cy="150" r="8" fill="#C0C0C0" stroke="#aaa" stroke-width="1"/>
+    
+    <!-- ID Card (Glass/Premium Plastic) -->
+    <rect x="40" y="158" width="120" height="180" rx="10" ry="10" fill="white" stroke="#AAA" stroke-width="1" filter="url(#glowDef)"/>
+    <defs> <filter id="glowDef"> <feGaussianBlur stdDeviation="2" result="coloredBlur"/> <feMerge> <feMergeNode in="coloredBlur"/> <feMergeNode in="SourceGraphic"/> </feMerge> </filter> </defs>
+
+    <!-- Content Group -->
+    <g transform="translate(50, 168)">
+      <!-- Character Avatar (Cropped Saurabh from image_0.png) -->
+      <image x="10" y="10" width="80" height="80" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOAAAAE4CAYAAACN1f... [REPLACED WITH CROPPED SAURABH BASE64 IMAGE DATA] ..." clip-path="url(#avatarClip)" />
+      <defs> <clipPath id="avatarClip"> <circle cx="50" cy="50" r="40" /> </clipPath> </defs>
+      <circle cx="50" cy="50" r="40" fill="none" stroke="#7FDBFF" stroke-width="2"/>
+
+      <!-- Name & Role -->
+      <text x="50" y="100" font-family="sans-serif" font-size="14" font-weight="bold" fill="black" text-anchor="middle">Saurabh</text>
+      <text x="50" y="115" font-family="sans-serif" font-size="10" fill="#666" text-anchor="middle">VLSI Design Engineer</text>
+      
+      <!-- Institute -->
+      <text x="50" y="130" font-family="sans-serif" font-size="10" fill="#001F3F" text-anchor="middle">IIT Delhi</text>
+      
+      <!-- GitHub Username -->
+      <text x="50" y="145" font-family="sans-serif" font-size="10" font-style="italic" fill="#0074D9" text-anchor="middle">@saurabhsilicon</text>
+
+      <!-- Barcode/QR Code Placeholders -->
+      <g transform="translate(15, 155)">
+        <rect x="0" y="0" width="30" height="10" fill="#333" /> <rect x="5" y="2" width="2" height="6" fill="white" />
+        <text x="15" y="12" font-family="monospace" font-size="6" fill="#333" text-anchor="middle">BARCODE</text>
+      </g>
+      <g transform="translate(55, 155)">
+        <rect x="0" y="0" width="10" height="10" fill="#333" />
+        <text x="5" y="12" font-family="monospace" font-size="6" fill="#333" text-anchor="middle">QR CODE</text>
+      </g>
+    </g>
+
+    <!-- Animated Holographic Shine Overlay -->
+    <rect id="card-shine" x="40" y="158" width="120" height="180" rx="10" ry="10" fill="url(#shineGradient)" fill-opacity="0">
+      <animate attributeName="fill-opacity" values="0; 0.6; 0" dur="3s" begin="2s" repeatCount="indefinite" calcMode="linear"/>
+    </rect>
+  </g>
+</svg>
