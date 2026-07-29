@@ -1,4 +1,4 @@
-# <div align="center">
+<!-- # <div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/banner.svg?v=1">
@@ -281,4 +281,122 @@ LinkedIn
 
 *"Designing Silicon. One Clock Cycle at a Time."*
 
-</div>
+</div> -->
+
+
+<h1 align="center">Saurabh · VLSI Design Engineer</h1>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="banner.svg?v=1">
+    <source media="(prefers-color-scheme: light)" srcset="banner-light.svg?v=1">
+    <img alt="Saurabh Silicon Banner" src="banner.svg?v=1" width="1280">
+  </picture>
+</p>
+
+<p align="center">
+  Designing Silicon. One Clock Cycle at a Time.
+</p>
+
+<p align="center">
+  <img alt="Saurabh Lanyard ID" src="lanyard.svg?v=1" width="200">
+</p>
+
+---
+
+## 🔬 About Me
+
+I am a **Semiconductor Engineer** and **Digital Hardware Designer** with an M.Tech in Integrated Electronics & Circuits from **IIT Delhi**. My passion lies in architectural innovation, RTL design, and physical verification—taking ideas from speculative architecture all the way to tapeout-ready silicon.
+
+• **Education:** M.Tech (Integrated Electronics & Circuits) @ IIT Delhi
+• **Role:** VLSI Design Engineer
+• **Focus:** Designing efficient, high-performance Digital Integrated Circuits.
+
+I specialize in **RTL Design & Verification**, **FPGA Prototyping**, and **ASIC Flow Implementation**. My work aims to accelerate emerging compute workloads, especially AI, through customized, energy-efficient hardware architectures. Always learning, always building silicon.
+
+---
+
+## 🛠️ Technical Skills
+
+| Domain | Skills |
+| :--- | :--- |
+| **HDL/HVL** | **Verilog HDL**, **SystemVerilog** |
+| **Digital Design** | **RTL Design**, **FPGA Prototyping**, **Digital IC Design**, ASIC Flow |
+| **Verification** | RTL Verification, Universal Verification Methodology (UVM) concepts |
+| **Architecture** | **Computer Architecture**, RISC-V Architecture, CNN Accelerators |
+| **Tools & EDA** | **Cadence Virtuoso**, Cadence Genus, Cadence Innovus, Cadence Xcelium, **Vivado**, GTKWave |
+| **Languages** | **Python**, C++, Java, Linux (Scripting), Git |
+
+---
+
+## 🎯 Engineering Focus & Research Interests
+
+• Designing Digital Integrated Circuits
+• **RTL Development & Verification**
+• FPGA Prototyping and Implementation
+• ASIC Design Flow (Synthesis to GDSII)
+• **Computer Architecture & RISC-V**
+• AI Hardware Accelerators (CNN/DNN)
+• Open Source Hardware Ecosystems
+• **Semiconductor Research & Innovation**
+
+---
+
+## 🏆 Project Highlights
+
+Detailed below are my major engineering projects, highlighting the technical challenges addressed and methodologies employed.
+
+| Project Name | Description | Tech Stack | Status | Repository |
+| :--- | :--- | :--- | :--- | :--- |
+| **All-Digital Delay Locked Loop (ADDLL)** | High-precision clock deskewing for digital ICs. Focus on area efficiency and wide lock range. | Verilog HDL, Vivado, Cadence | Tapeout Ready | [View Repo](https://github.com/saurabhsilicon/ADDLL) |
+| **CNN Hardware Accelerator** | Optimized accelerator for convolutional neural networks, leveraging systolic arrays for high throughput. | SystemVerilog, FPGA, RTL | Completed | [View Repo](https://github.com/saurabhsilicon/CNN_Accelerator) |
+| **RISC-V Core Implementation** | Design of a multi-stage RISC-V processor from scratch, emphasizing modularity. | Verilog HDL, GTKWave, RTL | Optimized | [View Repo](https://github.com/saurabhsilicon/RISCV_Core) |
+| **Log / Antilog Hardware Accelerator** | FPGA-optimized implementation of mathematical functions for scientific compute workloads. | Vivado, FPGA Design | Completed | [View Repo](https://github.com/saurabhsilicon/Math_Accelerator) |
+| **ASIC Flow Experiments** | Hands-on projects navigating the complete ASIC synthesis and physical design loop. | Cadence Genus, Innovus | On-going | [View Repo](https://github.com/saurabhsilicon/ASIC_Experiments) |
+| **FPGA Prototyping Suite** | Collection of diverse RTL designs mapped to FPGA hardware for physical validation. | Vivado, Xilinx FPGA | Active | [View Repo](https://github.com/saurabhsilicon/FPGA_Designs) |
+| **RTL Design Collection** | Curated set of Verilog/SystemVerilog modules demonstrating best practices in digital design. | Verilog, RTL | Curated | [View Repo](https://github.com/saurabhsilicon/RTL_Collection) |
+
+---
+
+## 📊 GitHub Statistics & Trophies
+
+<p align="center">
+  <img alt="Saurabh's Engineering Stats" src="stats.svg?v=1" width="400">
+  <img alt="Saurabh's Language Stats" src="langs.svg?v=1" width="400">
+</p>
+<p align="center">
+  <img alt="Saurabh's Trophies" src="trophies.svg?v=1" width="400">
+</p>
+
+## 🐍 Activity Snake
+
+This graph visualizes my contribution activity, colored according to the semiconductor aesthetic.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/saurabhsilicon/saurabhsilicon/output/github-contribution-grid-snake.svg" alt="Snake animation">
+</p>
+
+---
+
+## 🤝 Connect with Me
+
+<p align="center">
+  <a href="https://linkedin.com/in/saurabhkalambkar">
+    <img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white" alt="LinkedIn">
+  </anchor>
+  <a href="https://saurabhkalambkariitd.github.io/portfolio">
+    <img src="https://img.shields.io/badge/Portfolio-%23001F3F.svg?logo=google-chrome&logoColor=7FDBFF" alt="Portfolio Website">
+  </anchor>
+  <a href="mailto:saurabhkalambkariitd@gmail.com">
+    <img src="https://img.shields.io/badge/Email-D14836.svg?logo=gmail&logoColor=white" alt="Email">
+  </anchor>
+</p>
+
+<p align="center">
+  <img src="https://profile-counter.glitch.me/saurabhsilicon/count.svg" alt="Visitor Counter">
+</p>
+
+---
+<p align="center">
+  Designing Silicon. One Clock Cycle at a Time.
+</p>
